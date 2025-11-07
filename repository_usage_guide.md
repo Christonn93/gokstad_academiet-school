@@ -1,14 +1,12 @@
 # 🧭 Repository Usage Guide
 
-[![Python](https://img.shields.io/badge/Python-3.13-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
-[![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-orange.svg?logo=jupyter&logoColor=white)](https://jupyter.org/)
+[![Python](https://img.shields.io/badge/Python-3.13-blue.svg?logo=python&logoColor=white)](https://www.python.org/) [![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-orange.svg?logo=jupyter&logoColor=white)](https://jupyter.org/)
 [![JetBrains Educational Pack](https://img.shields.io/badge/JetBrains-Educational%20License-000000.svg?logo=jetbrains&logoColor=white)](https://www.jetbrains.com/community/education/)
-[![Gokstad Akademiet](https://img.shields.io/badge/Gokstad-Akademiet-0072ff.svg)](https://gokstad.no/)
-[![Made with ❤️ by ChrisDev](https://img.shields.io/badge/Made%20with-%E2%9D%A4-red)](https://github.com/chris-web-dev)
+[![Gokstad Akademiet](https://img.shields.io/badge/Gokstad-Akademiet-0072ff.svg)](https://gokstad.no/) [![Made with ❤️ by ChrisDev](https://img.shields.io/badge/Made%20with-%E2%9D%A4-red)](https://github.com/chris-web-dev)
 
 ---
 
-This document serves as a **comprehensive companion** to the main `README.md`.  
+This document serves as a **comprehensive companion** to the main `README.md`.
 It explains **how to use**, **maintain**, and **extend** your `gokstad_academiet-school` repository — covering everything from setup, isolation, updates, and submissions.
 
 ---
@@ -63,31 +61,30 @@ gokstad_academiet-school/
 
 ## 🧠 3. Working with Deliveries
 
-Each **delivery** (assignment) is fully self-contained.
-To start a new delivery:
+Each **delivery** (assignment) is fully self-contained. To start a new delivery:
 
 ### 🧩 Step-by-Step
 
 1. Navigate to your semester folder:
 
-   ```bash
+```bash
    cd deliveries/semester_1
-   ```
+```
 
 2. Copy the delivery template:
 
-   ```bash
+```bash
    cp -r ../../templates/delivery_template delivery_3
-   ```
+```
 
 3. Create and activate its environment:
 
-   ```bash
+```bash
    cd delivery_3
    python -m venv venv
    .\venv\Scripts\activate
    pip install -r ../../../../base_venv.lock.txt
-   ```
+```
 
 4. Start working in `main.py`, `src/`, and `tests/` as usual.
 
@@ -97,8 +94,7 @@ Every delivery runs **independently** — no global package contamination.
 
 ## 📓 4. Using Notebooks
 
-Your `notebooks/` folder is your **learning hub**.
-It holds lessons, live sessions, and experimental code notebooks.
+Your `notebooks/` folder is your **learning hub**. It holds lessons, live sessions, and experimental code notebooks.
 
 ### Common Notebook Areas
 
@@ -113,7 +109,7 @@ It holds lessons, live sessions, and experimental code notebooks.
 ### Launching JupyterLab
 
 ```bash
-jupyter lab
+   jupyter lab
 ```
 
 Or open notebooks directly in **PyCharm Professional** with your `.venv` interpreter.
@@ -121,7 +117,7 @@ Or open notebooks directly in **PyCharm Professional** with your `.venv` interpr
 ### Export Notebook as PDF
 
 ```bash
-jupyter nbconvert <filename>.ipynb --to pdf
+   jupyter nbconvert <filename>.ipynb --to pdf
 ```
 
 ---
@@ -133,7 +129,7 @@ jupyter nbconvert <filename>.ipynb --to pdf
 When you add or update packages:
 
 ```bash
-pip freeze > base_venv.lock.txt
+   pip freeze > base_venv.lock.txt
 ```
 
 Commit this file to version control.
@@ -143,10 +139,10 @@ Commit this file to version control.
 If the base environment breaks or becomes outdated:
 
 ```bash
-Remove-Item -Recurse -Force .venv
-python -m venv .venv
-.\.venv\Scripts\activate
-pip install -r base_venv.lock.txt
+   Remove-Item -Recurse -Force .venv
+   python -m venv .venv
+   .\.venv\Scripts\activate
+   pip install -r base_venv.lock.txt
 ```
 
 ### 🧩 Recreate Folder Structure
@@ -154,7 +150,7 @@ pip install -r base_venv.lock.txt
 To ensure all directories exist (safe to re-run):
 
 ```bash
-python scripts/setup_school_structure.py
+   python scripts/setup_school_structure.py
 ```
 
 ### 🧹 Clean Old Directories
@@ -162,7 +158,7 @@ python scripts/setup_school_structure.py
 Removes deprecated folders:
 
 ```bash
-python scripts/cleanup_old_structure.py
+   python scripts/cleanup_old_structure.py
 ```
 
 ---
@@ -178,9 +174,9 @@ python scripts/cleanup_old_structure.py
 
 ### Important:
 
-* **Do not** commit `.venv/` or `venv/` folders.
-* Always commit your `base_venv.lock.txt` file after dependency changes.
-* Keep commits focused and descriptive.
+- **Do not** commit `.venv/` or `venv/` folders.
+- Always commit your `base_venv.lock.txt` file after dependency changes.
+- Keep commits focused and descriptive.
 
 ---
 
@@ -196,18 +192,18 @@ python scripts/cleanup_old_structure.py
 
 ### Code Quality Tools
 
-* `black` for formatting
-* `flake8` for linting
-* `isort` for import sorting
-* `pytest` for testing
+- `black` for formatting
+- `flake8` for linting
+- `isort` for import sorting
+- `pytest` for testing
 
 Example:
 
 ```bash
-black .
-flake8 .
-isort .
-pytest
+   black .
+   flake8 .
+   isort .
+   pytest
 ```
 
 ---
@@ -219,9 +215,10 @@ Before submission (e.g., via Moodle or GitHub Classroom):
 1. Deactivate and remove your `venv/` inside the delivery.
 2. Compress the folder:
 
-   ```bash
+```bash
    Compress-Archive -Path delivery_1 -DestinationPath delivery_1.zip
-   ```
+```
+
 3. Upload the `.zip` file.
 
 Keep backups using GitHub or OneDrive.
@@ -230,21 +227,20 @@ Keep backups using GitHub or OneDrive.
 
 ## 🔬 9. Advanced Usage
 
-* Store datasets inside `data/` within each delivery folder.
-* Create shared utility functions in `notebooks/utils/`.
-* Use relative imports for clarity in shared notebooks.
-* For team projects, branch per assignment:
+- Store datasets inside `data/` within each delivery folder.
+- Create shared utility functions in `notebooks/utils/`.
+- Use relative imports for clarity in shared notebooks.
+- For team projects, branch per assignment:
 
-  ```bash
+```bash
   git checkout -b feature/delivery_3
-  ```
+```
 
 ---
 
 ## 🧑‍🏫 10. Educational License & Usage
 
-This project operates under a **JetBrains Educational License** (valid through August 17, 2026).
-Intended solely for coursework and academic development under **Gokstad Akademiet** curriculum.
+This project operates under a **JetBrains Educational License** (valid through August 17, 2026). Intended solely for coursework and academic development under **Gokstad Akademiet** curriculum.
 
 ---
 
@@ -262,12 +258,8 @@ Intended solely for coursework and academic development under **Gokstad Akademie
 
 ## 🧑‍💻 Author
 
-**Christopher Tønnesland**
-🎓 Student Developer @ Gokstad Akademiet
-🛠️ Built for learning, growth, and clean code discipline
-📦 [GitHub](https://github.com/chris-web-dev) • 🌐 [LinkedIn](https://www.linkedin.com/in/christophertonnesland/)
+**Christopher Tønnesland** 🎓 Student Developer @ Gokstad Akademiet 🛠️ Built for learning, growth, and clean code discipline 📦 [GitHub](https://github.com/chris-web-dev) • 🌐 [LinkedIn](https://www.linkedin.com/in/christophertonnesland/)
 
 ---
 
-> *"A clean repo is a clear mind — and both are essential to good engineering."*
-> — **CT / Gokstad Akademiet**
+> _"A clean repo is a clear mind — and both are essential to good engineering."_ — **CT / Gokstad Akademiet**

@@ -1,23 +1,22 @@
 # 🧰 Environment Setup Guide
 
-[![Python](https://img.shields.io/badge/Python-3.13-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
-[![Jupyter](https://img.shields.io/badge/Jupyter-Interactive-orange.svg?logo=jupyter&logoColor=white)](https://jupyter.org/)
+[![Python](https://img.shields.io/badge/Python-3.13-blue.svg?logo=python&logoColor=white)](https://www.python.org/) [![Jupyter](https://img.shields.io/badge/Jupyter-Interactive-orange.svg?logo=jupyter&logoColor=white)](https://jupyter.org/)
 [![JetBrains Educational Pack](https://img.shields.io/badge/JetBrains-Educational%20License-000000.svg?logo=jetbrains&logoColor=white)](https://www.jetbrains.com/community/education/)
-[![Gokstad Akademiet](https://img.shields.io/badge/Gokstad-Akademiet-0072ff.svg)](https://gokstad.no/)
-[![Author](https://img.shields.io/badge/Made%20by-Christopher%20Tønnesland-red)](https://github.com/chris-web-dev)
+[![Gokstad Akademiet](https://img.shields.io/badge/Gokstad-Akademiet-0072ff.svg)](https://gokstad.no/) [![Author](https://img.shields.io/badge/Made%20by-Christopher%20Tønnesland-red)](https://github.com/chris-web-dev)
 
 ---
 
 ## 🎓 Purpose
 
 This guide will help you:
+
 - Verify your environment
 - Rebuild `.venv`
 - Install dependencies
 - Test Jupyter integration
 - Confirm everything is configured properly
 
-> You can run this directly inside **JupyterLab** or **PyCharm Professional**.  
+> You can run this directly inside **JupyterLab** or **PyCharm Professional**.
 > Every cell is safe to execute — it performs checks, not destructive actions.
 
 ---
@@ -26,17 +25,17 @@ This guide will help you:
 
 ```bash
  python --version
-````
+```
 
 Expected output:
 
-```
+```txt
 Python 3.13.x
 ```
 
 If not, ensure your PyCharm interpreter points to the project’s `.venv` under:
 
-```
+```yxy
 <project_root>\.venv\Scripts\python.exe
 ```
 
@@ -65,8 +64,7 @@ If this returns `False`, activate manually:
     pip list | head -20
 ```
 
-This should show your core tools:
-`black`, `flake8`, `pytest`, `isort`, `jupyterlab`, etc.
+This should show your core tools: `black`, `flake8`, `pytest`, `isort`, `jupyterlab`, etc.
 
 ---
 
@@ -95,8 +93,7 @@ After reinstalling:
   jupyter lab
 ```
 
-You should see the JupyterLab interface open in your browser.
-Close it when verified.
+You should see the JupyterLab interface open in your browser. Close it when verified.
 
 If not, reinstall Jupyter:
 
@@ -112,7 +109,7 @@ Run this test cell to verify notebook code execution:
 
 ```python
     import math
-    
+
     radius = 5
     area = math.pi * radius**2
     print(f"Circle area with radius {radius} is {area:.2f}")
@@ -120,7 +117,7 @@ Run this test cell to verify notebook code execution:
 
 Expected output:
 
-```
+```txt
 Circle area with radius 5 is 78.54
 ```
 
@@ -199,8 +196,7 @@ git push
 Inside PyCharm:
 
 1. Go to **Settings → Project → Python Interpreter**
-2. Ensure selected interpreter =
-   `.venv\Scripts\python.exe`
+2. Ensure selected interpreter = `.venv\Scripts\python.exe`
 3. Run a small test script (e.g., `print("Hello from PyCharm!")`)
 
 ---
@@ -253,12 +249,8 @@ git push -u origin main
 
 ## 🧑‍💻 Author
 
-**Christopher Tønnesland**
-Gokstad Akademiet — 2025
-JetBrains Educational License (valid until Aug 17, 2026)
-[GitHub](https://github.com/chris-web-dev) • [LinkedIn](https://www.linkedin.com/in/christophertonnesland/)
+**Christopher Tønnesland** Gokstad Akademiet — 2025 JetBrains Educational License (valid until Aug 17, 2026) [GitHub](https://github.com/chris-web-dev) • [LinkedIn](https://www.linkedin.com/in/christophertonnesland/)
 
 ---
 
-> *"Setup once, learn forever — automation is the best teacher."*
-> — **CT / Gokstad Akademiet**
+> _"Setup once, learn forever — automation is the best teacher."_ — **CT / Gokstad Akademiet**

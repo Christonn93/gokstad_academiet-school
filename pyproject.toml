@@ -1,0 +1,64 @@
+[project]
+name = "gokstad_academiet-school"
+version = "1.0.0"
+description = "Structured repository for Gokstad Akademiet coursework, notebooks, and deliveries"
+authors = [
+  { name = "Christopher Tønnesland", email = "chris@example.com" }
+]
+readme = "README.md"
+license = { text = "Educational Use Only" }
+requires-python = ">=3.13"
+
+# Base packages for Jupyter, formatting, and testing
+dependencies = [
+  "jupyterlab>=4.2.0",
+  "notebook>=7.2.0",
+  "black>=25.0.0",
+  "flake8>=7.0.0",
+  "isort>=7.0.0",
+  "pytest>=8.0.0"
+]
+
+[tool.black]
+line-length = 88
+target-version = ['py313']
+include = '\.pyi?$'
+exclude = '''
+/(
+  \.venv
+  | build
+  | dist
+  | notebooks
+  | deliveries
+  | migrations
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 88
+multi_line_output = 3
+include_trailing_comma = true
+
+[tool.flake8]
+max-line-length = 88
+extend-ignore = ["E203", "W503"]
+exclude = [
+  ".venv",
+  "__pycache__",
+  "migrations",
+  "notebooks",
+  "deliveries"
+]
+
+[tool.pytest.ini_options]
+pythonpath = [
+  "deliveries",
+  "scripts"
+]
+addopts = "-ra -q"
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=67.0", "wheel"]
+build-backend = "setuptools.build_meta"

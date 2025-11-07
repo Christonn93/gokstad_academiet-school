@@ -1,14 +1,13 @@
 # 🎓 Gokstad Akademiet — School Repository
 
-[![Python](https://img.shields.io/badge/Python-3.13-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
-[![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-orange.svg?logo=jupyter&logoColor=white)](https://jupyter.org/)
+[![Python](https://img.shields.io/badge/Python-3.13-blue.svg?logo=python&logoColor=white)](https://www.python.org/) [![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-orange.svg?logo=jupyter&logoColor=white)](https://jupyter.org/)
 [![License](https://img.shields.io/badge/License-Educational%20Use-lightgrey.svg)](https://www.jetbrains.com/community/education/)
 [![JetBrains Educational Pack](https://img.shields.io/badge/JetBrains-Educational%20License-000000.svg?logo=jetbrains&logoColor=white)](https://www.jetbrains.com/community/education/)
 [![Made with ❤️ by ChrisDev](https://img.shields.io/badge/Made%20with-%E2%9D%A4-red)](https://github.com/chris-web-dev)
 
 ---
 
-Welcome to your **Gokstad Akademiet** learning environment — a structured, professional-grade repository designed for coursework, deliveries, lessons, and live coding sessions.  
+Welcome to your **Gokstad Akademiet** learning environment — a structured, professional-grade repository designed for coursework, deliveries, lessons, and live coding sessions.
 It merges academic structure with real-world software development practices using **Jupyter**, **PyCharm**, and **modern Python tooling**.
 
 ---
@@ -16,6 +15,7 @@ It merges academic structure with real-world software development practices usin
 ## 🚀 Purpose
 
 This repository helps you:
+
 - Organize all assignments per semester with **independent virtual environments**
 - Keep lessons, code examples, and documentation in one place
 - Ensure your work is **reproducible**, **clean**, and **ready for submission**
@@ -39,7 +39,8 @@ gokstad_academiet-school/
 │  │  │  └─ pyproject.toml
 │  │  ├─ delivery_2/
 │  ├─ semester_2/
-│  └─ semester_3/
+│  ├─ semester_3/
+│  └─ semester_4/
 │
 ├─ notebooks/
 │  ├─ docs/                        # Setup + reference notebooks
@@ -50,9 +51,14 @@ gokstad_academiet-school/
 │  ├─ index.ipynb                  # Central dashboard for navigation
 │
 ├─ templates/                      # Project templates for new deliveries
+│  ├─ delivery_1/
+│  │  ├─ venv/
+│  │  ├─ main.py
+│  │  ├─ src/
+│  │  ├─ tests/
+│  │  └─ pyproject.toml
+│
 ├─ scripts/                        # Setup & maintenance utilities
-│  ├─ setup_school_structure.py
-│  └─ cleanup_old_structure.py
 │
 ├─ base_venv.lock.txt              # Locked list of packages for base .venv
 ├─ repository_usage_guide.md       # Detailed workflow and usage manual
@@ -68,7 +74,7 @@ gokstad_academiet-school/
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/<your-username>/gokstad_academiet-school.git
+   git clone https://github.com/christonn93/gokstad_academiet-school.git
    cd gokstad_academiet-school
    ```
 
@@ -119,14 +125,12 @@ Now your assignment environment is clean, reproducible, and separate from the re
 
 ## 🧱 Commands Cheat Sheet
 
-| Task                       | Command                                    |
-|----------------------------|--------------------------------------------|
-| Setup project folders      | `python scripts/setup_school_structure.py` |
-| Clean obsolete directories | `python scripts/cleanup_old_structure.py`  |
-| Run tests in a delivery    | `pytest`                                   |
-| Format all code            | `black .`                                  |
-| Lint project               | `flake8`                                   |
-| Sort imports               | `isort .`                                  |
+| Task                    | Command   |
+|-------------------------|-----------|
+| Run tests in a delivery | `pytest`  |
+| Format all code         | `black .` |
+| Lint project            | `flake8`  |
+| Sort imports            | `isort .` |
 
 ---
 
@@ -143,20 +147,15 @@ Now your assignment environment is clean, reproducible, and separate from the re
 
 ## 📚 Educational Context
 
-This project uses a **JetBrains Educational License** (valid until **August 17, 2026**) and is intended for educational use at **Gokstad Akademiet**.
-It integrates modern software practices — versioning, environment management, testing, and clean documentation — into an academic workflow.
+This project uses a **JetBrains Educational License** (valid until **August 17, 2026**) and is intended for educational use at **Gokstad Akademiet**. It integrates modern software practices — versioning, environment management, testing, and clean
+documentation — into an academic workflow.
 
 ---
 
 ## 🧑‍💻 Author
 
-**Christopher Tønnesland**
-JetBrains Educational License Holder
-📧 [LinkedIn](https://www.linkedin.com/in/christophertonnesland/)
-📦 [GitHub](https://github.com/chris-web-dev)
+**Christopher Tønnesland** JetBrains Educational License Holder 📧 [LinkedIn](https://www.linkedin.com/in/christophertonnesland/) 📦 [GitHub](https://github.com/chris-web-dev)
 
 ---
 
-> *“Code neatly. Learn deeply. Deliver cleanly.”*
-> — **CT / Gokstad Akademiet**
-
+> _“Code neatly. Learn deeply. Deliver cleanly.”_ — **CT / Gokstad Akademiet**
