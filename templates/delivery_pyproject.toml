@@ -1,0 +1,45 @@
+[project]
+name = "delivery_1"
+version = "0.1.0"
+description = "Individual Gokstad Akademiet delivery project"
+authors = [
+  { name = "Christopher Tønnesland" }
+]
+readme = "README.md"
+requires-python = ">=3.13"
+
+dependencies = [
+  # Add libraries required *only* for this assignment here
+  # Example: "mysql-connector-python>=9.0.0", "pandas>=2.2.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "black>=25.0.0",
+  "flake8>=7.0.0",
+  "isort>=7.0.0"
+]
+
+[tool.black]
+line-length = 88
+target-version = ['py313']
+include = '\.pyi?$'
+
+[tool.isort]
+profile = "black"
+line_length = 88
+include_trailing_comma = true
+
+[tool.flake8]
+max-line-length = 88
+extend-ignore = ["E203", "W503"]
+exclude = [".venv", "__pycache__"]
+
+[tool.pytest.ini_options]
+addopts = "-ra -q"
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=67.0", "wheel"]
+build-backend = "setuptools.build_meta"
