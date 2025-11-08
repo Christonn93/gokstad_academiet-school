@@ -1,0 +1,14 @@
+# Don’t send venvs and build noise
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.mypy_cache
+**/.pytest_cache
+**/.DS_Store
+**/.git
+**/.gitignore
+**/.idea
+**/.vscode
+**/node_modules
+**/*.ipynb_checkpoints
+**/.env*

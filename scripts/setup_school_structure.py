@@ -18,17 +18,17 @@ FOLDERS = [
     "deliveries/semester_3",
 
     # Notebooks
-    "notebooks/livesessions/monday",
-    "notebooks/livesessions/thursday",
+    "notebooks/live-sessions/monday",
+    "notebooks/live-sessions/thursday",
     "notebooks/lessons",
-    "notebooks/task_help_lessons",
+    "notebooks/task-help-lessons",
     "notebooks/docs",
     "notebooks/utils",
 ]
 
 # === Default notebook templates ===
 NOTEBOOKS = {
-    "notebooks/index.ipynb": dedent("""\
+    "notebooks/index.ipynb.ipynb": dedent("""\
         {
           "cells": [
             {
@@ -39,8 +39,8 @@ NOTEBOOKS = {
                 "Welcome to your interactive school workspace!\\n\\n",
                 "## Sections\\n",
                 "- [Lessons](lessons/subject_overview.ipynb)\\n",
-                "- [Live Sessions](livesessions/_index.ipynb)\\n",
-                "- [Task Help](task_help_lessons/_index.ipynb)\\n",
+                "- [Live Sessions](live-sessions/_index.ipynb)\\n",
+                "- [Task Help](task-help-lessons/_index.ipynb)\\n",
                 "- [Docs](docs/setup_guide.ipynb)\\n"
               ]
             }
@@ -57,7 +57,7 @@ NOTEBOOKS = {
         }
     """),
 
-    "notebooks/livesessions/_index.ipynb": dedent("""\
+    "notebooks/live-sessions/_index.ipynb": dedent("""\
         {
           "cells": [
             {
@@ -119,7 +119,7 @@ NOTEBOOKS = {
         }
     """),
 
-    "notebooks/task_help_lessons/_index.ipynb": dedent("""\
+    "notebooks/task-help-lessons/_index.ipynb": dedent("""\
         {
           "cells": [
             {

@@ -1,0 +1,6 @@
+nbformat==5.10.4
+nbconvert==7.16.6
+ipywidgets==8.1.8
+jupyterlab_widgets==3.0.16
+pdfminer.six==20231228
+watchdog==6.0.0

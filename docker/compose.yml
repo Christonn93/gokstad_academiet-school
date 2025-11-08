@@ -1,0 +1,59 @@
+version: "3.9"
+
+name: gokstad-school-dev
+
+services:
+  db:
+    image: yngvemag/ga-mysql-db
+    container_name: ga-mysql-2025
+    restart: unless-stopped
+    ports:
+      - "${MYSQL_PORT-3306}:3306"
+    environment:
+      # These envs are ignored by the prebuilt image if it already contains data,
+      # but we keep them for clarity and first-run compatibility.
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD-root}
+      - MYSQL_DATABASE=${MYSQL_DATABASE-ga_bibliotek}
+      - MYSQL_USER=${MYSQL_USER-app}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD-app}
+    volumes:
+      - ga-vol-2025:/var/lib/mysql
+
+  adminer:
+    image: adminer:4
+    container_name: ga-adminer
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "${ADMINER_PORT-8080}:8080"
+    environment:
+      - ADMINER_DEFAULT_SERVER=db
+
+  jupyter:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: ga-jupyter
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      # JupyterLab
+      - JUPYTER_TOKEN=
+      - JUPYTER_DISABLE_CONFIGURATION=true
+      # For demo simplicity; remove in shared networks
+      - GRANT_SUDO=yes
+      # Auto-open this file on start:
+      - DEFAULT_NOTEBOOK=/workspace/notebooks/index.ipynb
+    user: "1000:1000"
+    working_dir: /workspace
+    ports:
+      - "${JUPYTER_PORT-8888}:8888"
+    volumes:
+      - ..:/workspace:cached
+    command: ["/usr/local/bin/start-jupyter"]
+
+volumes:
+  ga-vol-2025:
+    name: ga-vol-2025

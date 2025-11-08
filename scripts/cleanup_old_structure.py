@@ -7,7 +7,7 @@ REMOVE_FOLDERS = [
     "data",
     "docs",
     "lessons",
-    "livesessions",
+    "live-sessions",
     "models",
 ]
 

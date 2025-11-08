@@ -1,26 +1,27 @@
-# 🎓 Gokstad Akademiet — School Repository
+# 🎓 Gokstad Akademiet — School Development Environment
 
-[![Python](https://img.shields.io/badge/Python-3.13-blue.svg?logo=python&logoColor=white)](https://www.python.org/) [![Jupyter](https://img.shields.io/badge/Jupyter-Notebooks-orange.svg?logo=jupyter&logoColor=white)](https://jupyter.org/)
-[![License](https://img.shields.io/badge/License-Educational%20Use-lightgrey.svg)](https://www.jetbrains.com/community/education/)
+[![Python](https://img.shields.io/badge/Python-3.13-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
+[![Docker Compose](https://img.shields.io/badge/Docker-Compose-blue?logo=docker&logoColor=white)](https://www.docker.com/)
+[![Jupyter](https://img.shields.io/badge/JupyterLab-Interactive-orange.svg?logo=jupyter&logoColor=white)](https://jupyter.org/)
+[![Adminer](https://img.shields.io/badge/Adminer-DB%20UI-009688.svg?logo=mysql&logoColor=white)](https://hub.docker.com/_/adminer)
 [![JetBrains Educational Pack](https://img.shields.io/badge/JetBrains-Educational%20License-000000.svg?logo=jetbrains&logoColor=white)](https://www.jetbrains.com/community/education/)
-[![Made with ❤️ by ChrisDev](https://img.shields.io/badge/Made%20with-%E2%9D%A4-red)](https://github.com/chris-web-dev)
 
 ---
 
-Welcome to your **Gokstad Akademiet** learning environment — a structured, professional-grade repository designed for coursework, deliveries, lessons, and live coding sessions.
-It merges academic structure with real-world software development practices using **Jupyter**, **PyCharm**, and **modern Python tooling**.
+## 🚀 Overview
 
----
+This repository provides a **complete academic-grade development environment** for the *Gokstad Akademiet* curriculum.
 
-## 🚀 Purpose
+It includes:
 
-This repository helps you:
+- 🐳 Dockerized **MySQL + Adminer** database stack  
+- 📒 **JupyterLab** environment that auto-opens your dashboard notebook  
+- 🧩 Script tools for managing deliveries and parsing school PDFs  
+- 🎯 Fully reproducible setup with one command:  
 
-- Organize all assignments per semester with **independent virtual environments**
-- Keep lessons, code examples, and documentation in one place
-- Ensure your work is **reproducible**, **clean**, and **ready for submission**
-
-Everything follows professional developer standards, aligned with academic requirements.
+```bash
+    docker compose up -d
+```
 
 ---
 
@@ -28,40 +29,36 @@ Everything follows professional developer standards, aligned with academic requi
 
 ```text
 gokstad_academiet-school/
-├─ .venv/                          # Base virtual environment (locked, Jupyter + tools)
+├─ docker/
+│  ├─ compose.yml           # Defines MySQL, Adminer, and Jupyter services
+│  ├─ Dockerfile            # Builds the Jupyter environment
+│  ├─ start-jupyter         # Entry script for auto-loading dashboard
+│  ├─ .env.docker           # Container configuration (ports, credentials)
+│  └─ .dockerignore
+│
+├─ docs/
+│  ├─ guides/
+│  │  ├─ repository_usage_guide.md
+│  │  └─ setup_guide.md
+│  └─ school-documents/
+│     ├─ assignments/
+│     └─ tasks/
+│
+├─ notebooks/
+│  ├─ index.ipynb           # Dashboard auto-loaded in JupyterLab
+│  ├─ tasks/
+│  ├─ deliveries/
+│  └─ utils/
+│
 ├─ deliveries/
 │  ├─ semester_1/
 │  │  ├─ delivery_1/
-│  │  │  ├─ venv/
-│  │  │  ├─ main.py
-│  │  │  ├─ src/
-│  │  │  ├─ tests/
-│  │  │  └─ pyproject.toml
-│  │  ├─ delivery_2/
-│  ├─ semester_2/
-│  ├─ semester_3/
-│  └─ semester_4/
+│  │  └─ delivery_2/
+│  └─ semester_2/
 │
-├─ notebooks/
-│  ├─ docs/                        # Setup + reference notebooks
-│  ├─ lessons/                     # Learning notebooks
-│  ├─ livesessions/                # Weekly session materials
-│  ├─ task_help_lessons/           # Troubleshooting & examples
-│  ├─ utils/                       # Notebook helper scripts
-│  ├─ index.ipynb                  # Central dashboard for navigation
-│
-├─ templates/                      # Project templates for new deliveries
-│  ├─ delivery_1/
-│  │  ├─ venv/
-│  │  ├─ main.py
-│  │  ├─ src/
-│  │  ├─ tests/
-│  │  └─ pyproject.toml
-│
-├─ scripts/                        # Setup & maintenance utilities
-│
-├─ base_venv.lock.txt              # Locked list of packages for base .venv
-├─ repository_usage_guide.md       # Detailed workflow and usage manual
+├─ templates/               # Base delivery skeleton
+├─ scripts/                 # Utility scripts (dashboard generation, PDF parsing)
+├─ base_venv.lock.txt
 ├─ requirements.txt
 ├─ pyproject.toml
 └─ README.md
@@ -69,93 +66,50 @@ gokstad_academiet-school/
 
 ---
 
-## ⚙️ Quick Setup
-
-1. **Clone the repository**
-
-   ```bash
-   git clone https://github.com/christonn93/gokstad_academiet-school.git
-   cd gokstad_academiet-school
-   ```
-
-2. **Initialize the base environment**
-
-   ```bash
-   python -m venv .venv
-   .\.venv\Scripts\activate
-   pip install -r base_venv.lock.txt
-   ```
-
-3. **Launch JupyterLab**
-
-   ```bash
-   jupyter lab
-   ```
-
-Or open `.ipynb` files directly inside **PyCharm Professional** with your project interpreter.
-
----
-
-## 🧠 Delivery Environments
-
-Each delivery (assignment) contains its own `venv/` and `pyproject.toml` for **total isolation**:
+## 🧱 Quick Start
 
 ```bash
-cd deliveries/semester_1/delivery_1
-python -m venv venv
-.\venv\Scripts\activate
-pip install -r ../../../../base_venv.lock.txt
+cd docker
+docker compose up -d
 ```
 
-Now your assignment environment is clean, reproducible, and separate from the rest of the course.
+Then open:
+
+* 🧠 **JupyterLab:** [http://localhost:8888/lab/tree/notebooks/index.ipynb](http://localhost:8888/lab/tree/notebooks/index.ipynb)
+* 💾 **Adminer (DB UI):** [http://localhost:8080](http://localhost:8080)
 
 ---
 
-## 🧰 Tools in the Base `.venv`
+## 🧰 Core Tools
 
-| Tool           | Purpose                     |
-|----------------|-----------------------------|
-| **black**      | Code formatter              |
-| **flake8**     | Linter for style and errors |
-| **isort**      | Import sorter               |
-| **pytest**     | Test framework              |
-| **jupyterlab** | Notebook environment        |
-
----
-
-## 🧱 Commands Cheat Sheet
-
-| Task                    | Command   |
-|-------------------------|-----------|
-| Run tests in a delivery | `pytest`  |
-| Format all code         | `black .` |
-| Lint project            | `flake8`  |
-| Sort imports            | `isort .` |
+| Component                        | Purpose                                        |
+|----------------------------------|------------------------------------------------|
+| `yngvemag/ga-mysql-db`           | Pre-configured MySQL server with course schema |
+| `adminer`                        | Simple browser-based DB management UI          |
+| `jupyter/minimal-notebook`       | Interactive notebooks, auto-loads dashboard    |
+| `school_manager.py`              | PDF→Notebook converter + delivery generator    |
+| `generate_dashboard_notebook.py` | Rebuilds your `index.ipynb` dashboard          |
 
 ---
 
-## 🧭 Navigation Overview
+## ⚙️ Developer Commands
 
-| Section       | Description                              |
-|---------------|------------------------------------------|
-| `deliveries/` | Each semester’s assignments              |
-| `notebooks/`  | Interactive lessons, resources, and docs |
-| `scripts/`    | Project automation and structure setup   |
-| `templates/`  | Pre-built delivery folder templates      |
-
----
-
-## 📚 Educational Context
-
-This project uses a **JetBrains Educational License** (valid until **August 17, 2026**) and is intended for educational use at **Gokstad Akademiet**. It integrates modern software practices — versioning, environment management, testing, and clean
-documentation — into an academic workflow.
+| Task              | Command                           |
+|-------------------|-----------------------------------|
+| Build environment | `docker compose build`            |
+| Start services    | `docker compose up -d`            |
+| Stop all          | `docker compose down`             |
+| Rebuild images    | `docker compose build --no-cache` |
+| View logs         | `docker compose logs -f`          |
 
 ---
 
 ## 🧑‍💻 Author
 
-**Christopher Tønnesland** JetBrains Educational License Holder 📧 [LinkedIn](https://www.linkedin.com/in/christophertonnesland/) 📦 [GitHub](https://github.com/chris-web-dev)
+**Christopher Tønnesland**
+🎓 Gokstad Akademiet • JetBrains Educational License (valid until Aug 17 2026)
+📦 [GitHub](https://github.com/chris-web-dev) • 🌐 [LinkedIn](https://www.linkedin.com/in/christophertonnesland/)
 
 ---
 
-> _“Code neatly. Learn deeply. Deliver cleanly.”_ — **CT / Gokstad Akademiet**
+> *“Spin it up. Learn deeply. Deliver cleanly.”* — **CT / Gokstad Akademiet**
