@@ -1,6 +1,0 @@
-[project]
-name = "delivery_1"
-version = "0.1.0"
-description = "Delivery 1 - Gokstad Akademiet"
-authors = [{ name = "Your Name" }]
-dependencies = []

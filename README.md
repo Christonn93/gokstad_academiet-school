@@ -52,10 +52,11 @@ gokstad_academiet-school/
 │
 ├─ templates/                      # Project templates for new deliveries
 │  ├─ delivery_1/
-│  │  ├─ venv/
-│  │  ├─ main.py
+│  │  ├─ data/
 │  │  ├─ src/
+│  │  │  └─ main.py
 │  │  ├─ tests/
+│  │  ├─ README.MD
 │  │  └─ pyproject.toml
 │
 ├─ scripts/                        # Setup & maintenance utilities

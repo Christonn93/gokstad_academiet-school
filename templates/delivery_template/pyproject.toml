@@ -1,0 +1,44 @@
+[project]
+name = "delivery_template"
+version = "0.1.0"
+description = "Gokstad Akademiet Delivery Template"
+authors = [{ name = "Your Name" }]
+readme = "README.md"
+requires-python = ">=3.13"
+
+# Add libraries required *only* for this assignment here
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "black>=25.0.0",
+  "flake8>=7.0.0",
+  "isort>=7.0.0"
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.black]
+line-length = 88
+target-version = ['py313']
+include = '\.pyi?$'
+
+[tool.isort]
+profile = "black"
+line_length = 88
+include_trailing_comma = true
+
+[tool.flake8]
+max-line-length = 88
+extend-ignore = ["E203", "W503"]
+exclude = [".venv", "__pycache__", "*.egg-info"]
+
+[tool.pytest.ini_options]
+addopts = "-ra -q"
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=67.0", "wheel"]
+build-backend = "setuptools.build_meta"
