@@ -39,14 +39,25 @@ gokstad_academiet-school/
 │
 ├─ notebooks/                  # Interactive notebooks and learning materials
 │  ├─ lessons/
-│  ├─ livesessions/
+│  ├─ live-sessions/
 │  ├─ task_help_lessons/
 │  ├─ docs/
+│  ├─ school-documents/        # Auto-generated from PDF assignments
+│  │  ├─ assignments/
+│  │  └─ tasks/
 │  ├─ utils/
 │  └─ index.ipynb
 │
+├─ docs/                       # Course materials and PDFs
+│  └─ school-documents/
+│     ├─ assignments/          # PDF assignments for conversion
+│     └─ tasks/                # PDF tasks for conversion
+│
 ├─ templates/                  # Templates for new deliveries or lessons
-├─ scripts/                    # Setup & cleanup scripts
+├─ scripts/                    # Setup, automation & conversion scripts
+│  ├─ create_delivery.py       # Create new delivery with virtual env
+│  ├─ pdf_to_notebook_clean.py # Convert PDFs to notebooks
+│  ├─ batch_clean_processor.py # Batch convert all PDFs
 │  ├─ setup_school_structure.py
 │  └─ cleanup_old_structure.py
 │
@@ -59,11 +70,62 @@ gokstad_academiet-school/
 
 ---
 
-## 🧠 3. Working with Deliveries
+## 🛠️ 3. Scripts & Automation
+
+### 📄 PDF to Notebook Conversion
+
+**Convert PDF assignments and tasks to interactive Jupyter notebooks:**
+
+```bash
+# Interactive mode - select PDFs manually
+python scripts/pdf_to_notebook_interactive.py
+
+# Batch mode - process all PDFs automatically  
+python scripts/batch_clean_processor.py
+```
+
+**Features:**
+- 🎯 Extracts exercises from Norwegian PDFs (Oppgave, Øvelse)
+- 🧹 Clean output without source references
+- 📁 Organized by exercise type (OOP, functions, file handling, etc.)
+- 🔄 Overwrite protection for existing notebooks
+
+**Workflow:**
+1. Place PDFs in `docs/school-documents/assignments/` or `/tasks/`
+2. Run conversion script
+3. Find generated notebooks in `notebooks/school-documents/`
+
+### 🚀 Delivery Creation
+
+**Create new delivery projects with isolated environments:**
+
+```bash
+python scripts/create_delivery.py
+```
+
+**Features:**
+- 🏗️ Interactive semester and name selection
+- 🐍 Automatic virtual environment creation
+- 📚 Jupyter kernel registration
+- 🛠️ Development tools pre-installed (pytest, black, flake8, etc.)
+
+### 🧹 Maintenance Scripts
+
+```bash
+# Initialize complete folder structure
+python scripts/setup_school_structure.py
+
+# Clean up deprecated folders and files
+python scripts/cleanup_old_structure.py
+```
+
+---
+
+## 🧠 4. Working with Deliveries
 
 Each **delivery** (assignment) is fully self-contained. To start a new delivery:
 
-### 🧩 Step-by-Step
+### 🧩 Step-by-Step (Manual)
 
 1. Navigate to your semester folder:
 
@@ -88,11 +150,17 @@ Each **delivery** (assignment) is fully self-contained. To start a new delivery:
 
 4. Start working in `main.py`, `src/`, and `tests/` as usual.
 
+### ⚡ Step-by-Step (Automated)
+
+```bash
+python scripts/create_delivery.py
+```
+
 Every delivery runs **independently** — no global package contamination.
 
 ---
 
-## 📓 4. Using Notebooks
+## 📓 5. Using Notebooks
 
 Your `notebooks/` folder is your **learning hub**. It holds lessons, live sessions, and experimental code notebooks.
 
@@ -103,6 +171,7 @@ Your `notebooks/` folder is your **learning hub**. It holds lessons, live sessio
 | `lessons/`           | Organized theory notebooks for each topic   |
 | `livesessions/`      | In-class examples and problem-solving       |
 | `task_help_lessons/` | Reference notebooks for common issues       |
+| `school-documents/`  | **Auto-generated from PDF assignments**     |
 | `docs/`              | Internal reference and setup notebooks      |
 | `index.ipynb`        | Overview dashboard with links and summaries |
 
@@ -122,7 +191,7 @@ Or open notebooks directly in **PyCharm Professional** with your `.venv` interpr
 
 ---
 
-## ⚙️ 5. Maintenance Tasks
+## ⚙️ 6. Maintenance Tasks
 
 ### 🔁 Update Dependencies
 
@@ -163,7 +232,7 @@ Removes deprecated folders:
 
 ---
 
-## 🧾 6. Git & Version Control Practices
+## 🧾 7. Git & Version Control Practices
 
 | Task                      | Recommended Command                                   |
 |---------------------------|-------------------------------------------------------|
@@ -180,7 +249,7 @@ Removes deprecated folders:
 
 ---
 
-## 🧩 7. Naming & Style Conventions
+## 🧩 8. Naming & Style Conventions
 
 | Type            | Convention                     | Example                          |
 |-----------------|--------------------------------|----------------------------------|
@@ -208,7 +277,7 @@ Example:
 
 ---
 
-## 📦 8. Submissions and Backups
+## 📦 9. Submissions and Backups
 
 Before submission (e.g., via Moodle or GitHub Classroom):
 
@@ -225,7 +294,7 @@ Keep backups using GitHub or OneDrive.
 
 ---
 
-## 🔬 9. Advanced Usage
+## 🔬 10. Advanced Usage
 
 - Store datasets inside `data/` within each delivery folder.
 - Create shared utility functions in `notebooks/utils/`.
@@ -236,23 +305,37 @@ Keep backups using GitHub or OneDrive.
   git checkout -b feature/delivery_3
 ```
 
+### PDF Assignment Workflow
+
+1. **Receive PDF assignment** → Save to `docs/school-documents/assignments/`
+2. **Convert to notebook** → Run `pdf_to_notebook_clean.py`
+3. **Work on exercises** → Open generated notebook in `notebooks/school-documents/`
+4. **Submit delivery** → Use `create_delivery.py` for final project
+
 ---
 
-## 🧑‍🏫 10. Educational License & Usage
+## 🧑‍🏫 11. Educational License & Usage
 
 This project operates under a **JetBrains Educational License** (valid through August 17, 2026). Intended solely for coursework and academic development under **Gokstad Akademiet** curriculum.
 
 ---
 
-## ✅ 11. Summary
+## ✅ 12. Summary
 
 | Component            | Purpose                                 |
 |----------------------|-----------------------------------------|
 | `deliveries/`        | Assignments & semester projects         |
 | `notebooks/`         | Lessons, experiments, and documentation |
-| `scripts/`           | Setup & cleanup automation              |
+| `scripts/`           | **Setup, automation & conversion**      |
 | `templates/`         | Ready-made project skeletons            |
 | `base_venv.lock.txt` | Locked environment reproducibility      |
+
+
+### New Automation Features:
+- 🎯 **PDF to Notebook Conversion** - Turn assignments into interactive exercises
+- 🚀 **Delivery Creation** - Automated project setup with virtual environments  
+- 🔄 **Batch Processing** - Convert multiple PDFs at once
+- 🧹 **Maintenance Scripts** - Keep repository organized and clean
 
 ---
 
@@ -263,3 +346,4 @@ This project operates under a **JetBrains Educational License** (valid through A
 ---
 
 > _"A clean repo is a clear mind — and both are essential to good engineering."_ — **CT / Gokstad Akademiet**
+
