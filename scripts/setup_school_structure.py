@@ -22,7 +22,7 @@ FOLDERS = [
     "notebooks/live-sessions/thursday",
     "notebooks/lessons",
     "notebooks/task_help_lessons",
-    "notebooks/docs",
+    "notebooks/guides",
     "notebooks/utils",
 ]
 
@@ -41,7 +41,7 @@ NOTEBOOKS = {
                 "- [Lessons](lessons/subject_overview.ipynb)\\n",
                 "- [Live Sessions](live-sessions/_index.ipynb)\\n",
                 "- [Task Help](task_help_lessons/_index.ipynb)\\n",
-                "- [Docs](docs/setup_guide.ipynb)\\n"
+                "- [Docs](guides/setup_guide.ipynb)\\n"
               ]
             }
           ],
@@ -80,7 +80,7 @@ NOTEBOOKS = {
         }
     """),
 
-    "notebooks/docs/setup_guide.ipynb": dedent("""\
+    "notebooks/guides/setup_guide.ipynb": dedent("""\
         {
           "cells": [
             {

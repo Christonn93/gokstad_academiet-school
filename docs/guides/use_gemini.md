@@ -1,160 +1,231 @@
-## ⚙️ Step 1 — Install Gemini CLI
+## ⚙️ Gemini AI Setup Guide
 
-The Gemini CLI allows you to access Google’s Gemini models directly from the terminal.
+**← Back to [Main README](../../README.md)**
 
-### Installation
-
-**Windows (PowerShell or CMD):**
-```bash
-pip install -U google-generativeai
-````
-
-Then enable CLI usage:
-
-```bash
-python -m google.generativeai install-cli
-```
-
-After installation, test it:
-
-```bash
-gemini help
-```
-
-You should see the command usage list.
+Complete setup guide for Google's Gemini CLI - the brain behind our PDF automation.
 
 ---
 
-## 🔑 Step 2 — Set Your API Key
+## 🎯 What You'll Get
 
-To use Gemini, you need a valid **Google API key** from [https://makersuite.google.com/app/apikey](https://makersuite.google.com/app/apikey).
+- **Terminal access** to Gemini AI models
+- **API integration** for PDF processing
+- **Authentication** with Google services
+- **Command-line tools** for automation
 
-Once you have it, set it up globally:
+---
+
+## 🔑 Step 1 — Get Google API Key
+
+### 1. Visit Google AI Studio
+[https://makersuite.google.com/app/apikey](https://makersuite.google.com/app/apikey)
+
+### 2. Create API Key
+- Sign in with Google account
+- Click "Create API Key" 
+- Copy the generated key
+
+### 3. Set Environment Variable
 
 **Windows (PowerShell):**
-
 ```bash
-setx GEMINI_API_KEY "your_api_key_here"
+setx GEMINI_API_KEY "your_actual_api_key_here"
 ```
 
-**macOS/Linux (bash/zsh):**
-
+**macOS/Linux:**
 ```bash
-export GEMINI_API_KEY="your_api_key_here"
+export GEMINI_API_KEY="your_actual_api_key_here"
+# Add to ~/.bashrc or ~/.zshrc for permanence
 ```
 
-Then verify:
-
+**Verify:**
 ```bash
+echo $GEMINI_API_KEY
+```
+
+---
+
+## 🛠️ Step 2 — Install Gemini CLI
+
+### Option A: Python Package (Recommended)
+```bash
+pip install -U google-generativeai
+python -m google.generativeai install-cli
+```
+
+### Option B: Node.js Package
+```bash
+npm install -g @google/gemini
+```
+
+### Verify Installation
+```bash
+gemini --help
 gemini info
 ```
 
 ---
 
-## 🧱 Step 3 — Install Python Dependencies
-
-Make sure your virtual environment is active, then install the libraries used by the agent:
+## 🔐 Step 3 — Authentication
 
 ```bash
-pip install watchdog PyMuPDF nbformat
+gemini auth
+```
+
+This will:
+1. Open browser to Google authentication
+2. Request necessary permissions
+3. Store credentials locally
+
+**Expected output:** `Authentication successful`
+
+---
+
+## 🧪 Step 4 — Test Configuration
+
+### Basic Test
+```bash
+gemini "Explain quantum computing in simple terms"
+```
+
+### API Key Test
+```bash
+gemini info
+```
+
+### Model Availability
+```bash
+gemini models
 ```
 
 ---
 
-## 🧠 Step 4 — How the Agent Works
+## 📚 Step 5 — Python Integration
 
-Once running, the agent continuously watches for new PDFs:
+### Required Packages
+```bash
+pip install google-generativeai watchdog PyMuPDF nbformat
+```
 
-1. Detects new `.pdf` files inside:
+### Test Python Integration
+```python
+import google.generativeai as genai
+import os
 
-   * `docs/school-documents/assignments`
-   * `docs/school-documents/tasks`
-2. Extracts all text using **PyMuPDF**.
-3. Sends it to Gemini via the CLI:
+genai.configure(api_key=os.environ['GEMINI_API_KEY'])
+model = genai.GenerativeModel('gemini-pro')
+response = model.generate_content("Hello, world!")
+print(response.text)
+```
 
+---
+
+## 🔧 Integration with PDF Pipeline
+
+### How the Agent Works
+1. **Watches folders** for new PDFs
+2. **Extracts text** using PyMuPDF
+3. **Sends to Gemini** via CLI:
    ```bash
-   gemini prompt gemini-1.5-pro --text "<prompt>"
+   gemini prompt gemini-1.5-pro --text "<cleaned_pdf_content>"
    ```
-4. Converts Gemini’s Markdown output into a **Jupyter Notebook (.ipynb)**.
-5. Saves it under:
+4. **Converts output** to Jupyter notebooks
+5. **Stores results** in organized structure
 
-   * `notebooks/school-documents/assignments`
-   * `notebooks/school-documents/tasks`
+### Folder Structure
+```
+docs/school-documents/
+├── assignments/     # 👀 Watched
+└── tasks/          # 👀 Watched
+
+notebooks/school-documents/
+├── assignments/    # 📓 Generated
+└── tasks/         # 📓 Generated
+```
 
 ---
 
-## ▶️ Step 5 — Running the Agent
+## 🚀 Step 6 — Run the Pipeline
 
-From your project root in PyCharm or terminal:
-
+### Start Watcher
 ```bash
-.venv\Scripts\python.exe .\scripts\gemini_agent.py
+python scripts/gemini_pdf_watcher.py
 ```
 
-The terminal will show:
-
+### Expected Output
 ```
 👀 Gemini Agent started. Watching folders for new PDFs...
-
-📂 Watching: C:\Users\Chris\PycharmProjects\gokstad_academiet-school\docs\school-documents\assignments
-📂 Watching: C:\Users\Chris\PycharmProjects\gokstad_academiet-school\docs\school-documents\tasks
+📂 Watching: .../docs/school-documents/assignments
+📂 Watching: .../docs/school-documents/tasks
 ```
 
-Then drop or save a `.pdf` into either folder.
+### Test Workflow
+1. Save PDF to watched folder
+2. Watch automatic processing
+3. Check `notebooks/school-documents/` for output
 
 ---
 
-## 🧾 Step 6 — Example Workflow
+## 🛠️ Troubleshooting
 
-1. You download a new assignment PDF from the school portal.
-2. Save it into:
+### Common Issues
 
-   ```
-   docs/school-documents/assignments/
-   ```
-3. The agent detects it, runs Gemini, and creates:
+| Problem                     | Solution                                        |
+|-----------------------------|-------------------------------------------------|
+| `gemini: command not found` | Run `python -m google.generativeai install-cli` |
+| `Invalid API key`           | Verify `GEMINI_API_KEY` environment variable    |
+| Authentication errors       | Run `gemini auth` again                         |
+| Module not found            | `pip install google-generativeai`               |
 
-   ```
-   notebooks/school-documents/assignments/assignment_1.ipynb
-   ```
-4. You can immediately open the notebook in Jupyter, VSCode, or PyCharm.
+### Debug Steps
+1. Verify API key: `echo $GEMINI_API_KEY`
+2. Test Gemini: `gemini "Test message"`
+3. Check Python: `python -c "import google.generativeai; print('OK')"`
 
----
-
-## 🧩 Step 7 — Optional Enhancements
-
-You can extend the agent to:
-
-* Process all existing PDFs at startup
-* Add a **log file** under `/logs/`
-* Support additional folders (e.g. `deliveries`)
-* Include metadata in notebooks (title, timestamp, model used)
+### PDF-Specific Issues
+- Ensure PDF contains extractable text (not scanned images)
+- Try re-saving as searchable PDF
+- Check file permissions
 
 ---
 
-## ✅ Troubleshooting
+## 🔄 Advanced Configuration
 
-| Problem                                       | Fix                                                                          |
-|-----------------------------------------------|------------------------------------------------------------------------------|
-| `ModuleNotFoundError: No module named 'fitz'` | Run `pip install PyMuPDF`                                                    |
-| `gemini: command not found`                   | Run `python -m google.generativeai install-cli`                              |
-| `Invalid API key`                             | Ensure `GEMINI_API_KEY` is set in environment                                |
-| Notebook not generated                        | Check if the PDF contains extractable text (try re-saving as searchable PDF) |
-
----
-
-## 🧠 Pro Tip
-
-If you want to reprocess all existing PDFs manually, you can run:
-
+### Batch Processing
 ```bash
-python .\scripts\gemini_agent.py --batch
+python scripts/batch_pdf_to_notebook.py
 ```
 
-(Requires minor flag handling to be added.)
+### Custom Prompts
+Edit the prompt in `gemini_pdf_watcher.py`:
+```python
+"Summarize this PDF in markdown sections with clear headings and key takeaways:"
+```
+
+### Model Selection
+```bash
+gemini prompt gemini-1.5-pro --text "Your content"
+gemini prompt gemini-1.5-flash --text "Your content"
+```
 
 ---
 
-**Author:** ChrisDev Automation
-**Version:** 1.0
-**Last Updated:** {{ date }}
+## 📖 Next Steps
+
+- **[🚀 PDF to Notebook Pipeline](gokstad_pdf_to_notebook_pipeline.md)** - Learn automation features
+- **[🧭 Repository Usage Guide](repository_usage_guide.md)** - Master the workflow
+- **[🧰 Environment Setup Guide](enviorment_guide.md)** - Verify prerequisites
+
+---
+
+## ✅ Completion Checklist
+
+- [ ] Google API key obtained and set
+- [ ] Gemini CLI installed and authenticated
+- [ ] Basic "hello world" test successful
+- [ ] Environment variables configured
+- [ ] Python integration verified
+
+---
+
+> _"AI should work for you, not the other way around."_ — **Automation Principle**

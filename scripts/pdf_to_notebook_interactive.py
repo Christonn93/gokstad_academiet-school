@@ -9,8 +9,8 @@ class CleanNotebookGenerator:
     def __init__(self):
         self.base_dir = Path(__file__).parent.parent
         self.pdf_sources = {
-            'assignments': self.base_dir / 'docs' / 'school-documents' / 'assignments',
-            'tasks': self.base_dir / 'docs' / 'school-documents' / 'tasks'
+            'assignments': self.base_dir / 'guides' / 'school-documents' / 'assignments',
+            'tasks': self.base_dir / 'guides' / 'school-documents' / 'tasks'
         }
         self.notebook_targets = {
             'assignments': self.base_dir / 'notebooks' / 'school-documents' / 'assignments',

@@ -7,246 +7,125 @@
 
 ---
 
-Welcome to your **Gokstad Akademiet** learning environment — a structured, professional-grade repository designed for coursework, deliveries, lessons, and live coding sessions.
-It merges academic structure with real-world software development practices using **Jupyter**, **PyCharm**, and **modern Python tooling**.
+Welcome to your **Gokstad Akademiet** learning environment — a structured, professional-grade repository designed for coursework, deliveries, lessons, and live coding sessions. It merges academic structure with real-world software development practices using **Jupyter**, **PyCharm**, and **modern Python tooling**.
 
 ---
 
-## 🚀 Purpose
+## 📚 Documentation Guide
 
-This repository helps you:
-
-- Organize all assignments per semester with **independent virtual environments**
-- Keep lessons, code examples, and documentation in one place
-- Ensure your work is **reproducible**, **clean**, and **ready for submission**
-
-Everything follows professional developer standards, aligned with academic requirements.
+- **[🧭 Repository Usage Guide](docs/guides/repository_usage_guide.md)** - Complete workflow and automation guide
+- **[🧰 Environment Setup Guide](docs/guides/enviorment_guide.md)** - Step-by-step environment configuration
+- **[🚀 PDF to Notebook Pipeline](docs/guides/gokstad_pdf_to_notebook_pipeline.md)** - AI-powered PDF processing
+- **[🤖 Gemini AI Setup](docs/guides/use_gemini.md)** - Gemini CLI installation and configuration
 
 ---
 
-## 🧩 Folder Structure
+## 🚀 Quick Start
+
+### 1. Clone & Setup
+```bash
+git clone https://github.com/christonn93/gokstad_academiet-school.git
+cd gokstad_academiet-school
+```
+
+### 2. Initialize Base Environment
+```bash
+python -m venv .venv
+.\.venv\Scripts\activate
+pip install -r base_venv.lock.txt
+```
+
+### 3. Launch Development Environment
+```bash
+jupyter lab
+```
+
+---
+
+## ⚠️ Important: Environment Strategy
+
+**The root `.venv` is locked and should NOT be used for delivery-specific packages!**
+
+- **Root `.venv`**: Contains only development tools (Jupyter, formatters, testing)
+- **Delivery `venv/`**: Each assignment has its own isolated environment
+- **Install delivery-specific packages** only in their respective `venv/` folders
+
+---
+
+## 🧩 Repository Structure
 
 ```text
 gokstad_academiet-school/
-├─ .venv/                          # Base virtual environment (locked, Jupyter + tools)
-├─ deliveries/
-│  ├─ semester_1/
-│  │  ├─ delivery_1/
-│  │  │  ├─ venv/
-│  │  │  ├─ main.py
-│  │  │  ├─ src/
-│  │  │  ├─ tests/
-│  │  │  └─ pyproject.toml
-│  │  ├─ delivery_2/
-│  ├─ semester_2/
-│  ├─ semester_3/
-│  └─ semester_4/
-│
-├─ notebooks/
-│  ├─ docs/                        # Setup + reference notebooks
-│  ├─ lessons/                     # Learning notebooks
-│  ├─ livesessions/                # Weekly session materials
-│  ├─ task_help_lessons/           # Troubleshooting & examples
-│  ├─ utils/                       # Notebook helper scripts
-│  ├─ index.ipynb                  # Central dashboard for navigation
-│
-├─ templates/                      # Project templates for new deliveries
-│  ├─ delivery_1/
-│  │  ├─ data/
-│  │  ├─ src/
-│  │  │  └─ main.py
-│  │  ├─ tests/
-│  │  ├─ README.MD
-│  │  └─ pyproject.toml
-│
-├─ scripts/                        # Setup & maintenance utilities
-│
-├─ base_venv.lock.txt              # Locked list of packages for base .venv
-├─ repository_usage_guide.md       # Detailed workflow and usage manual
-├─ requirements.txt
-├─ pyproject.toml
-└─ README.md
+├─ .venv/                      # 🔒 LOCKED - Development tools only
+├─ deliveries/                 # 🚀 Assignment projects (isolated envs)
+├─ notebooks/                  # 📓 Interactive learning materials
+├─ docs/                       # 📚 Documentation & PDF resources
+├─ scripts/                    # ⚡ Automation & utilities
+├─ templates/                  # 🎯 Project templates
+├─ base_venv.lock.txt          # 🔒 Locked base dependencies
+└─ README.md                   # 🏠 You are here
 ```
 
 ---
 
-## ⚙️ Quick Setup
+## 🎯 Core Features
 
-1. **Clone the repository**
+### 🤖 AI-Powered Automation
+- **PDF to Notebook Conversion** - Turn assignments into interactive notebooks
+- **Gemini AI Integration** - Smart content analysis and summarization
+- **Auto Delivery Creation** - Project setup with isolated environments
 
-   ```bash
-   git clone https://github.com/christonn93/gokstad_academiet-school.git
-   cd gokstad_academiet-school
-   ```
+### 🛠️ Professional Tooling
+- **Isolated Environments** - Each delivery runs in its own virtual environment
+- **Code Quality Tools** - black, flake8, pytest, isort pre-configured
+- **Jupyter Integration** - Seamless notebook development
 
-2. **Initialize the base environment**
-
-   ```bash
-   python -m venv .venv
-   .\.venv\Scripts\activate
-   pip install -r base_venv.lock.txt
-   ```
-
-3. **Launch JupyterLab**
-
-   ```bash
-   jupyter lab
-   ```
-
-Or open `.ipynb` files directly inside **PyCharm Professional** with your project interpreter.
+### 📚 Organized Learning
+- **Semester-based Structure** - Clear progression through coursework
+- **Template-driven Workflow** - Consistent project setup
+- **Documentation Hub** - Comprehensive guides and references
 
 ---
 
-## 🧠 Delivery Environments
+## 🚀 Getting Started
 
-Each delivery (assignment) contains its own `venv/` and `pyproject.toml` for **total isolation**:
+### For New Users
+1. Read the **[🧭 Repository Usage Guide](docs/guides/repository_usage_guide.md)** first
+2. Follow the **[🧰 Environment Setup Guide](docs/guides/setup_guide.md)**
+3. Explore the **[🚀 PDF to Notebook Pipeline](docs/guides/gokstad_pdf_to_notebook_pipeline.md)**
 
-```bash
-cd deliveries/semester_1/delivery_1
-python -m venv venv
-.\venv\Scripts\activate
-pip install -r ../../../../base_venv.lock.txt
-```
-
-Now your assignment environment is clean, reproducible, and separate from the rest of the course.
-
----
-
-## 🧰 Tools in the Base `.venv`
-
-| Tool           | Purpose                     |
-|----------------|-----------------------------|
-| **black**      | Code formatter              |
-| **flake8**     | Linter for style and errors |
-| **isort**      | Import sorter               |
-| **pytest**     | Test framework              |
-| **jupyterlab** | Notebook environment        |
+### For Assignment Work
+1. Use the PDF pipeline to convert assignments to notebooks
+2. Create isolated delivery environments for each project
+3. Maintain code quality with built-in tooling
 
 ---
 
-## 🧱 Commands Cheat Sheet
+## 🛠️ Quick Commands
 
-| Task                    | Command   |
-|-------------------------|-----------|
-| Run tests in a delivery | `pytest`  |
-| Format all code         | `black .` |
-| Lint project            | `flake8`  |
-| Sort imports            | `isort .` |
-
----
-
-## 🧭 Navigation Overview
-
-| Section       | Description                              |
-|---------------|------------------------------------------|
-| `deliveries/` | Each semester’s assignments              |
-| `notebooks/`  | Interactive lessons, resources, and docs |
-| `scripts/`    | Project automation and structure setup   |
-| `templates/`  | Pre-built delivery folder templates      |
+| Task           | Command       |
+|----------------|---------------|
+| Format code    | `black .`     |
+| Run tests      | `pytest`      |
+| Lint project   | `flake8 .`    |
+| Sort imports   | `isort .`     |
+| Launch Jupyter | `jupyter lab` |
 
 ---
 
-## 📚 Educational Context
+## 📖 Educational Context
 
-This project uses a **JetBrains Educational License** (valid until **August 17, 2026**) and is intended for educational use at **Gokstad Akademiet**. It integrates modern software practices — versioning, environment management, testing, and clean
-documentation — into an academic workflow.
+This project uses a **JetBrains Educational License** (valid until **August 17, 2026**) and is intended for educational use at **Gokstad Akademiet**. It integrates modern software practices — versioning, environment management, testing, and clean documentation — into an academic workflow.
 
 ---
 
 ## 🧑‍💻 Author
 
-**Christopher Tønnesland** JetBrains Educational License Holder 📧 [LinkedIn](https://www.linkedin.com/in/christophertonnesland/) 📦 [GitHub](https://github.com/chris-web-dev)
+**Christopher Tønnesland**  
+JetBrains Educational License Holder  
+📧 [LinkedIn](https://www.linkedin.com/in/christophertonnesland/)  
+📦 [GitHub](https://github.com/chris-web-dev)
 
 ---
 
-> _“Code neatly. Learn deeply. Deliver cleanly.”_ — **CT / Gokstad Akademiet**
-
-```
-gokstad_academiet-school
-├─ .idea
-│  ├─ gokstad_academiet-school.iml
-│  ├─ inspectionProfiles
-│  │  └─ profiles_settings.xml
-│  ├─ material_theme_project_new.xml
-│  ├─ misc.xml
-│  ├─ modules.xml
-│  ├─ vcs.xml
-│  └─ workspace.xml
-├─ base_venv.lock.txt
-├─ deliveries
-│  ├─ semester_1
-│  │  ├─ delivery_1
-│  │  │  ├─ main.py
-│  │  │  └─ pyproject.toml
-│  │  ├─ delivery_2
-│  │  │  ├─ main.py
-│  │  │  └─ pyproject.toml
-│  │  └─ delivery_3
-│  │     ├─ data
-│  │     ├─ pyproject.toml
-│  │     ├─ README.MD
-│  │     ├─ requirements.txt
-│  │     ├─ src
-│  │     │  └─ main.py
-│  │     └─ tests
-│  ├─ semester_2
-│  ├─ semester_3
-│  └─ semester_4
-├─ docs
-│  ├─ guides
-│  │  ├─ repository_usage_guide.md
-│  │  ├─ setup_guide.md
-│  │  └─ use_gemini.md
-│  └─ school-documents
-│     ├─ assignments
-│     │  ├─ Arbeidskrav2Backend-17-10-2025.pdf
-│     │  └─ Python2025Arbeidskrav1Nett.pdf
-│     └─ tasks
-│        ├─ FlaskOppgaverUke39.pdf
-│        ├─ flask_exercises.pdf
-│        ├─ OppgaverOOP_Python.pdf
-│        ├─ oppgaverUke34.pdf
-│        ├─ oppgaveruke35.pdf
-│        ├─ Oppgaveruke36.pdf
-│        └─ Oppgaveruke37.pdf
-├─ GEMINI.md
-├─ notebooks
-│  ├─ docs
-│  │  └─ setup_guide.ipynb
-│  ├─ index.ipynb
-│  ├─ lessons
-│  │  └─ subject_overview.ipynb
-│  ├─ live-sessions
-│  │  └─ _index.ipynb
-│  ├─ my-notes
-│  │  └─ live-sessions
-│  │     ├─ monday
-│  │     │  └─ data_modeling.ipynb
-│  │     └─ thursday
-│  ├─ school-documents
-│  │  ├─ assignments
-│  │  └─ tasks
-│  │     └─ week_46.ipynb
-│  └─ utils
-├─ pyproject.toml
-├─ README.md
-├─ requirements.txt
-├─ scripts
-│  ├─ batch_pdf_to_notebook.py
-│  ├─ create_delivery.py
-│  ├─ gemini_agent.py
-│  ├─ generate_folder_structure.py
-│  ├─ generate_notebook_setup.py
-│  ├─ pdf_to_notebook_interactive.py
-│  └─ setup_school_structure.py
-└─ templates
-   └─ delivery_template
-      ├─ data
-      ├─ pyproject.toml
-      ├─ README.MD
-      ├─ requirements.txt
-      ├─ src
-      │  └─ main.py
-      └─ tests
-
-```
+> _"Code neatly. Learn deeply. Deliver cleanly."_ — **CT / Gokstad Akademiet**
