@@ -1,6 +1,20 @@
 [project]
 name = "delivery_1"
 version = "0.1.0"
-description = "Delivery 1 - Gokstad Akademiet"
+description = "Gokstad Akademiet Delivery 1 - Semester 1"
 authors = [{ name = "Your Name" }]
+readme = "README.md"
+requires-python = ">=3.13"
+
+# Add libraries required *only* for this assignment here
 dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "black>=25.0.0",
+  "flake8>=7.0.0",
+  "isort>=7.0.0"
+]
+
+# setuptools disabled

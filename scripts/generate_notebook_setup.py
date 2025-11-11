@@ -3,7 +3,7 @@ generate_notebook_setup.py
 ────────────────────────────
 Utility script that creates or refreshes the interactive Jupyter
 notebook setup guide at:
-    notebooks/docs/setup_guide.ipynb
+    notebooks/guides/setup_guide.ipynb
 
 Usage:
     python scripts/generate_notebook_setup.py
@@ -16,7 +16,7 @@ import json
 from pathlib import Path
 
 # === Notebook metadata ===
-NOTEBOOK_PATH = Path("notebooks/docs/setup_guide.ipynb")
+NOTEBOOK_PATH = Path("notebooks/guides/setup_guide.ipynb")
 
 NOTEBOOK_PATH.parent.mkdir(parents=True, exist_ok=True)
 
