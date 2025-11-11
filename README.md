@@ -160,3 +160,93 @@ documentation — into an academic workflow.
 ---
 
 > _“Code neatly. Learn deeply. Deliver cleanly.”_ — **CT / Gokstad Akademiet**
+
+```
+gokstad_academiet-school
+├─ .idea
+│  ├─ gokstad_academiet-school.iml
+│  ├─ inspectionProfiles
+│  │  └─ profiles_settings.xml
+│  ├─ material_theme_project_new.xml
+│  ├─ misc.xml
+│  ├─ modules.xml
+│  ├─ vcs.xml
+│  └─ workspace.xml
+├─ base_venv.lock.txt
+├─ deliveries
+│  ├─ semester_1
+│  │  ├─ delivery_1
+│  │  │  ├─ main.py
+│  │  │  └─ pyproject.toml
+│  │  ├─ delivery_2
+│  │  │  ├─ main.py
+│  │  │  └─ pyproject.toml
+│  │  └─ delivery_3
+│  │     ├─ data
+│  │     ├─ pyproject.toml
+│  │     ├─ README.MD
+│  │     ├─ requirements.txt
+│  │     ├─ src
+│  │     │  └─ main.py
+│  │     └─ tests
+│  ├─ semester_2
+│  ├─ semester_3
+│  └─ semester_4
+├─ docs
+│  ├─ guides
+│  │  ├─ repository_usage_guide.md
+│  │  ├─ setup_guide.md
+│  │  └─ use_gemini.md
+│  └─ school-documents
+│     ├─ assignments
+│     │  ├─ Arbeidskrav2Backend-17-10-2025.pdf
+│     │  └─ Python2025Arbeidskrav1Nett.pdf
+│     └─ tasks
+│        ├─ FlaskOppgaverUke39.pdf
+│        ├─ flask_exercises.pdf
+│        ├─ OppgaverOOP_Python.pdf
+│        ├─ oppgaverUke34.pdf
+│        ├─ oppgaveruke35.pdf
+│        ├─ Oppgaveruke36.pdf
+│        └─ Oppgaveruke37.pdf
+├─ GEMINI.md
+├─ notebooks
+│  ├─ docs
+│  │  └─ setup_guide.ipynb
+│  ├─ index.ipynb
+│  ├─ lessons
+│  │  └─ subject_overview.ipynb
+│  ├─ live-sessions
+│  │  └─ _index.ipynb
+│  ├─ my-notes
+│  │  └─ live-sessions
+│  │     ├─ monday
+│  │     │  └─ data_modeling.ipynb
+│  │     └─ thursday
+│  ├─ school-documents
+│  │  ├─ assignments
+│  │  └─ tasks
+│  │     └─ week_46.ipynb
+│  └─ utils
+├─ pyproject.toml
+├─ README.md
+├─ requirements.txt
+├─ scripts
+│  ├─ batch_pdf_to_notebook.py
+│  ├─ create_delivery.py
+│  ├─ gemini_agent.py
+│  ├─ generate_folder_structure.py
+│  ├─ generate_notebook_setup.py
+│  ├─ pdf_to_notebook_interactive.py
+│  └─ setup_school_structure.py
+└─ templates
+   └─ delivery_template
+      ├─ data
+      ├─ pyproject.toml
+      ├─ README.MD
+      ├─ requirements.txt
+      ├─ src
+      │  └─ main.py
+      └─ tests
+
+```
